@@ -83,10 +83,11 @@ export default function ProjectReel({ project }) {
   const captions = project.captions || [];
   const caption = captions[captionIndex] || captions[0];
   const hasVideo = Boolean(project.video) && !videoFailed;
+  const phoneShowcase = project.title === "RentalFlow";
 
   return (
     <div
-      className={"project-reel project-reel--" + project.motion + (hasVideo ? " project-reel--has-video" : "") + (playing ? " project-reel--playing" : "")}
+      className={"project-reel project-reel--" + project.motion + (hasVideo ? " project-reel--has-video" : "") + (playing ? " project-reel--playing" : "") + (phoneShowcase ? " project-reel--phone" : "")}
       ref={containerRef}
       aria-label={project.title + " portfolio preview"}
     >
@@ -96,6 +97,14 @@ export default function ProjectReel({ project }) {
       </div>
 
       <div className="project-reel-stage">
+        {phoneShowcase && (
+          <div className="rentalflow-scene" aria-hidden="true">
+            <div className="rentalflow-brand"><strong>Rental<br />Flow.</strong><small>MANAGE · ORGANIZE · GROW</small></div>
+            <div className="rentalflow-feature rentalflow-feature--top"><strong>Bookings</strong><small>Unified calendar</small></div>
+            <div className="rentalflow-feature rentalflow-feature--bottom"><strong>Revenue</strong><small>Performance insights</small></div>
+          </div>
+        )}
+        <div className={phoneShowcase ? "rentalflow-phone" : "project-reel-media"}>
         <Image
           className="project-reel-image"
           src={project.poster || project.image}
@@ -122,6 +131,8 @@ export default function ProjectReel({ project }) {
             <source src={project.video} type="video/mp4" />
           </video>
         )}
+        </div>
+        {phoneShowcase && <span className="project-reel-concept">Actual product footage · test data</span>}
         {!project.video && <div className="project-reel-scan" aria-hidden="true" />}
 
         {caption && (
