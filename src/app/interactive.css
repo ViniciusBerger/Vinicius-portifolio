@@ -844,3 +844,103 @@ section[id] {
   .education-summary-status { grid-column: 2; justify-self: start; }
   .education-summary h3 { font-size: 1rem; }
 }
+
+/* RentalFlow: real product footage in a device, not a recreated UI. */
+.project-reel--phone .project-reel-stage {
+  background: radial-gradient(ellipse at 52% 45%, #192946 0%, #0c1527 55%, #080f19 100%);
+  isolation: isolate;
+}
+.rentalflow-scene {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(rgba(145,173,221,.18) 1px, transparent 1px), linear-gradient(90deg, rgba(145,173,221,.18) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+.rentalflow-scene::before {
+  content: "";
+  position: absolute;
+  width: 72%;
+  height: 76%;
+  top: 8%;
+  left: 16%;
+  border: 1px solid rgba(143,174,238,.4);
+  border-radius: 50%;
+  box-shadow: 0 0 0 22px rgba(143,174,238,.045);
+}
+.rentalflow-brand {
+  position: absolute;
+  left: 4%;
+  top: 30%;
+  width: 25%;
+}
+.rentalflow-brand strong {
+  display: block;
+  font-size: clamp(1.15rem, 3vw, 2.6rem);
+  letter-spacing: -.07em;
+  line-height: .95;
+}
+.rentalflow-brand small, .rentalflow-feature small {
+  display: block;
+  margin-top: 6px;
+  color: #a5b5cb;
+  font: .55rem/1.5 var(--font-geist-mono), monospace;
+}
+.rentalflow-feature {
+  position: absolute;
+  right: 3%;
+  width: 24%;
+  padding: 10px;
+  border: 1px solid rgba(143,174,238,.4);
+  border-radius: 10px;
+  background: #17243b;
+  font-size: .75rem;
+  overflow-wrap: anywhere;
+}
+.rentalflow-feature--top { top: 25%; }
+.rentalflow-feature--bottom { top: 48%; }
+.rentalflow-phone {
+  position: absolute;
+  z-index: 2;
+  top: 4%;
+  bottom: 4%;
+  left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 9 / 17;
+  max-width: 53%;
+  border: 5px solid #101722;
+  border-radius: 25px;
+  overflow: hidden;
+  background: #101722;
+  box-shadow: 0 0 0 1px #8594aa, 0 12px 35px #0009;
+}
+.rentalflow-phone::after {
+  content: "";
+  position: absolute;
+  z-index: 3;
+  top: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28%;
+  height: 7px;
+  border-radius: 10px;
+  background: #101722;
+  pointer-events: none;
+}
+.project-reel--phone .rentalflow-phone .project-reel-image,
+.project-reel--phone .rentalflow-phone .project-reel-video {
+  object-fit: contain;
+  object-position: center;
+  transform: none !important;
+  animation: none !important;
+  background: #101722;
+}
+.project-reel--phone .rentalflow-phone .project-reel-video { opacity: 1; }
+.project-reel--phone .project-reel-caption { width: min(43%, 260px); }
+@media (max-width: 600px) {
+  .project-reel--phone .project-reel-stage { aspect-ratio: 5 / 4; }
+  .rentalflow-phone { max-width: 58%; border-width: 4px; border-radius: 17px; }
+  .rentalflow-brand strong { font-size: 1.05rem; }
+  .rentalflow-brand small, .rentalflow-feature small { font-size: .45rem; }
+  .rentalflow-feature { padding: 5px; font-size: .56rem; width: 21%; }
+}
