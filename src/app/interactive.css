@@ -906,7 +906,8 @@ section[id] {
   bottom: 4%;
   left: 50%;
   transform: translateX(-50%);
-  aspect-ratio: 9 / 17;
+  box-sizing: content-box;
+  aspect-ratio: 342 / 810;
   max-width: 53%;
   border: 5px solid #101722;
   border-radius: 25px;
@@ -914,19 +915,7 @@ section[id] {
   background: #101722;
   box-shadow: 0 0 0 1px #8594aa, 0 12px 35px #0009;
 }
-.rentalflow-phone::after {
-  content: "";
-  position: absolute;
-  z-index: 3;
-  top: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 28%;
-  height: 7px;
-  border-radius: 10px;
-  background: #101722;
-  pointer-events: none;
-}
+/* The recording contains its own mobile interface; keep the entire screen visible. */
 .project-reel--phone .rentalflow-phone .project-reel-image,
 .project-reel--phone .rentalflow-phone .project-reel-video {
   object-fit: contain;
