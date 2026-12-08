@@ -86,19 +86,23 @@ for (const viewport of viewports) {
         await expect(page).toHaveURL(/#projects$/);
         await expect(page.locator("#projects")).toBeInViewport();
 
-        const browserRect = await page.locator(".browser-window--hero").boundingBox();
-        const cards = await page.locator(".hero-visual > .floating-card").evaluateAll((elements) =>
-          elements.map((element) => {
-            const rect = element.getBoundingClientRect();
-            return { top: rect.top, left: rect.left, right: rect.right };
-          })
-        );
-        if (browserRect) {
-          for (const card of cards) {
-            expect(card.top, "mobile hero card overlaps the system preview").toBeGreaterThanOrEqual(browserRect.y + browserRect.height - 1);
-            expect(card.left).toBeGreaterThanOrEqual(-1);
-            expect(card.right).toBeLessThanOrEqual(viewport.width + 1);
-          }
+        // Read all geometry in the same browser task. Anchor navigation uses
+        // smooth scrolling, so separate viewport-relative reads can disagree.
+        const { browserBottom, cards } = await page.locator(".hero-visual").evaluate((hero) => {
+          const browser = hero.querySelector(".browser-window--hero");
+          return {
+            browserBottom: browser.getBoundingClientRect().bottom,
+            cards: Array.from(hero.querySelectorAll(":scope > .floating-card"), (element) => {
+              const rect = element.getBoundingClientRect();
+              return { top: rect.top, left: rect.left, right: rect.right };
+            }),
+          };
+        });
+        expect(cards).toHaveLength(2);
+        for (const card of cards) {
+          expect(card.top, "mobile hero card overlaps the system preview").toBeGreaterThanOrEqual(browserBottom - 1);
+          expect(card.left).toBeGreaterThanOrEqual(-1);
+          expect(card.right).toBeLessThanOrEqual(viewport.width + 1);
         }
       } else {
         await expect(page.locator(".desktop-nav")).toBeVisible();
