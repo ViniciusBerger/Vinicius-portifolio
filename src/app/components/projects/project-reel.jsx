@@ -132,7 +132,7 @@ export default function ProjectReel({ project }) {
           </video>
         )}
         </div>
-        {phoneShowcase && <span className="project-reel-concept">Actual product footage · test data</span>}
+        {phoneShowcase && <span className="project-reel-concept">Actual product footage · demonstration</span>}
         {!project.video && <div className="project-reel-scan" aria-hidden="true" />}
 
         {caption && (
