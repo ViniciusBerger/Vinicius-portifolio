@@ -105,7 +105,8 @@ test("experience reflects the current master resume dates and accurate employmen
   assert.match(projectData, /FIXD · Self-employed/);
   assert.match(projectData, /Feb 2026 — Aug 2026/);
   assert.doesNotMatch(projectData, /date: "2026 — Present"/);
-  assert.match(projectData, /Backend Developer & Project Lead/);
+  assert.match(projectData, /role: "Backend Developer"/);
+  assert.doesNotMatch(projectData, /Backend Developer & Project Lead/);
 });
 
 test("featured projects show accurate technologies and public evidence", () => {

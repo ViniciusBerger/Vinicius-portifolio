@@ -208,7 +208,7 @@ export const experience = [
       "Designed and developed a service-booking and operations platform across React, Go, PostgreSQL, authenticated workflows, payments, automated testing, and deployment.",
   },
   {
-    role: "Backend Developer & Project Lead",
+    role: "Backend Developer",
     place: "Next Stop · SAIT Capstone",
     date: "Sep 2025 — Apr 2026",
     description:
